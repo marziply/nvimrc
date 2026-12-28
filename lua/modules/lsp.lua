@@ -7,6 +7,7 @@ return {
 			"rust",
 		},
 		root_markers = {
+			"Cargo.lock",
 			"Cargo.toml",
 		},
 		settings = {
@@ -18,6 +19,15 @@ return {
 				},
 				cargo = {
 					allFeatures = true,
+					targetDir = true,
+				},
+				check = {
+					command = "clippy",
+				},
+				files = {
+					exclude = {
+						".data",
+					},
 				},
 				diagnostics = {
 					disabled = {

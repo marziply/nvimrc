@@ -8,10 +8,7 @@ return {
 				notify_on_error = true,
 				format_on_save = {
 					lsp_fallback = true,
-					timeout_ms = 500,
-				},
-				format_after_save = {
-					lsp_fallback = true,
+					timeout_ms = 2000,
 				},
 				formatters_by_ft = {
 					lua = {

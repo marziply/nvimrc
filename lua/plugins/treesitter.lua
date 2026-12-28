@@ -32,7 +32,11 @@ return {
 				callback = function()
 					pcall(vim.treesitter.start)
 
-					vim.bo.indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+					local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
+
+					if lang and #vim.treesitter.query.get_files(lang, "indents") > 0 then
+						vim.bo.indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+					end
 				end,
 			})
 

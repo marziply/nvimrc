@@ -16,6 +16,7 @@ local function init()
 	})
 
 	vim.lsp.config("*", {
+		exit_timeout = 2000,
 		root_markers = {
 			".git",
 		},
